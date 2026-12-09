@@ -1,0 +1,6 @@
+@APIAuth_HostAddress = http://localhost:5185
+
+GET {{APIAuth_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
