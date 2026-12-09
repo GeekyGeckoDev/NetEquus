@@ -28,10 +28,17 @@ builder.Services.AddSingleton<ITokenStore, TokenStore>();
 builder.Services.AddTransient<AuthHeaderHandler>();
 
 var authBase = builder.Configuration["Auth:AuthUrl"];
+var userBase = builder.Configuration["User:UserUrl"];
 
 builder.Services.AddHttpClient<AuthClient>(c =>
 {
     c.BaseAddress = new Uri(authBase!);
+})
+    .AddHttpMessageHandler<AuthHeaderHandler>();
+
+builder.Services.AddHttpClient<UserClient>(c =>
+{
+    c.BaseAddress = new Uri(userBase!);
 })
     .AddHttpMessageHandler<AuthHeaderHandler>();
 
@@ -48,12 +55,6 @@ app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages:
 app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
-
-
-
-
-
-
 
 app.UseAntiforgery();
 

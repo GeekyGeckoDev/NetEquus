@@ -17,8 +17,8 @@ namespace Application.UserApp.IServices
 
         Task<UserInfoDto> GetUserInfoById(Guid requestingUserId, Guid userId);
 
-        Task<RuleResult> UpdateUserRoleAsync(Guid modifyingUserId, Guid userId, RoleUpdateDto userRoleUpdateDto);
+        Task<RuleResult> UpdateUserRoleAsync(Guid modifyingUserId, Guid userId, RoleUpdateDto userRoleUpdateDto, CancellationToken cancellationToken);
 
-        Task<RuleResult> UpdateUserAsync(UserUpdateDto userUpdateDto, Guid modifyingUserId);
+        Task<RuleResult> UpdateUserAsync(UserUpdateDto userUpdateDto, Guid modifyingUserId, CancellationToken cancellationToken);
     }
 }

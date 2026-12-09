@@ -11,7 +11,7 @@ namespace Infrastructure.Persistence
         public NetEquusDbContext CreateDbContext(string[] args)
         {
             var optionsBuilder = new DbContextOptionsBuilder<NetEquusDbContext>();
-            optionsBuilder.UseSqlServer("Server=(localdb)\\MSSQLLocalDB;Database=NetEquusDbTest;Encrypt = False; Integrated Security =True;TrustServerCertificate=True; Trusted_Connection = True");
+            optionsBuilder.UseSqlServer("Server=(localdb)\\MSSQLLocalDB;Database=NetEquusDb;Encrypt = False; Integrated Security =True;TrustServerCertificate=True; Trusted_Connection = True");
             return new NetEquusDbContext(optionsBuilder.Options);
         }
     }

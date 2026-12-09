@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="APIAuth/APIAuth.csproj" />
+  <Project Path="APIUser/APIUser.csproj" Id="22aef379-f98c-4a1e-a0e0-376490639abd" />
   <Project Path="Application/Application.csproj" />
   <Project Path="Domain/Domain.csproj" />
   <Project Path="Infrastructure/Infrastructure.csproj" />

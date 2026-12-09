@@ -65,6 +65,8 @@ namespace Application.UserApp.Services
             {
                 return RuleResult.Fail($"User creation failed: {ex.Message}");
             }
+
+            
         }
 
         public async Task<List<UserInfoDto>> GetAllUsersAsync ()
@@ -148,7 +150,7 @@ namespace Application.UserApp.Services
             var modifyingUser = await _userGetService.GetUserByIdAsync(modifyingUserId);
             if (modifyingUser == null)
                 return RuleResult.Fail("Modifying user not found");
-            else if (modifyingUser.Role != Domain.Enums.Role.Admin && modifyingUser.Id != userUpdateDto.Id)
+            else if (modifyingUser.Id != userUpdateDto.Id)
                 return RuleResult.Fail("You do not have permission to update this user's information");
             else
             {
