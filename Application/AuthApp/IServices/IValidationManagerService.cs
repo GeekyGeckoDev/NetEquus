@@ -1,11 +1,10 @@
-﻿
-using Domain.DomainRules;
+﻿using Domain.DomainRules;
 using Shared.Dtos.UserDtos;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Application.IServices
+namespace Application.AuthApp.IServices
 {
     public interface IValidationManagerService
     {

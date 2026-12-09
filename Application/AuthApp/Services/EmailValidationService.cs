@@ -1,14 +1,13 @@
-﻿
-using Application.IServices;
+﻿using Application.AuthApp.IServices;
 using Application.UserApp.IRepos;
 using Domain.DomainRules;
-using Domain.DomainRules.EmployeeRules;
+using Domain.DomainRules.UserRules;
 using Shared.Dtos.UserDtos;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Application.Services
+namespace Application.AuthApp.Services
 {
     public class EmailValidationService : IEmailValidationService
     {

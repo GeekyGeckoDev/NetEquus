@@ -1,5 +1,4 @@
 ﻿using Application.AuthApp.IServices;
-using Application.IServices;
 using Application.UserApp.IServices;
 using Domain.DomainRules;
 using Shared.Dtos.UserDtos;
@@ -109,7 +108,7 @@ namespace Application.UserApp.Services
             return userDto;
         }
 
-        public async Task<RuleResult> UpdateUserRoleAsync(Guid modifyingUserId, Guid userId, RoleUpdateDto roleUpdateDto)
+        public async Task<RuleResult> UpdateUserRoleAsync(Guid modifyingUserId, Guid userId, RoleUpdateDto roleUpdateDto, CancellationToken cancellationToken)
         { 
             var modifyingUser = await _userGetService.GetUserByIdAsync(modifyingUserId);
 
@@ -145,7 +144,7 @@ namespace Application.UserApp.Services
         
         }
 
-        public async Task<RuleResult> UpdateUserAsync (UserUpdateDto userUpdateDto, Guid modifyingUserId)
+        public async Task<RuleResult> UpdateUserAsync (UserUpdateDto userUpdateDto, Guid modifyingUserId, CancellationToken cancellationToken )
         {
             var modifyingUser = await _userGetService.GetUserByIdAsync(modifyingUserId);
             if (modifyingUser == null)

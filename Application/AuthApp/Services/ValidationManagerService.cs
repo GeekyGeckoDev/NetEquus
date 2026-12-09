@@ -1,4 +1,4 @@
-﻿using Application.IServices;
+﻿using Application.AuthApp.IServices;
 using Domain.DomainRules;
 using Shared.Dtos.UserDtos;
 using Shared.Responses;
@@ -6,7 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Application.Services
+namespace Application.AuthApp.Services
 {
     public class ValidationManagerService : IValidationManagerService
     {

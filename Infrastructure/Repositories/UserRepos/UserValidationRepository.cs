@@ -1,10 +1,11 @@
-﻿using Application.IRepos;
+﻿
+using Application.UserApp.IRepos;
 using Infrastructure.Persistence;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Infrastructure.Repositories
+namespace Infrastructure.Repositories.UserRepos
 {
     public class UserValidationRepository : IUserValidationRepository
     {

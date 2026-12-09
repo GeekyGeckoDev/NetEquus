@@ -1,7 +1,6 @@
 ﻿using Application.AuthApp;
-using Application.AuthApp.Exceptions;
 using Application.AuthApp.IServices;
-using Application.IRepos;
+using Application.AuthApp.Messages;
 using Application.UserApp.IServices;
 using Shared.Dtos.AuthDtos;
 using Shared.Responses;

@@ -1,10 +1,39 @@
-﻿using System;
+﻿
+using Application.UserApp.IRepos;
+using Domain.Entities;
+using Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace Infrastructure.Repositories.UserRepos
 {
-    internal class UserCrudRepository
+    public class UserCrudRepository : IUserCrudRepository
     {
+        private readonly NetEquusDbContext _context;
+
+        public UserCrudRepository(NetEquusDbContext context)
+        {
+            _context = context;
+        }
+
+        public async Task<Guid> CreateUserAsync (User user)
+        {
+            await _context.Users.AddAsync(user);
+            return user.Id;
+        }
+
+        public async Task UpdateUserAsync(User user)
+        {
+            _context.Users.Update(user);
+
+        }
+
+        public async Task DeleteUserAsync(User user)
+        {
+            _context.Users.Remove(user);
+
+        }
     }
 }

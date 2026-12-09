@@ -1,11 +1,11 @@
-﻿using Application.IServices;
+﻿using Application.AuthApp.IServices;
 using Domain.DomainRules;
-using Domain.DomainRules.EmployeeRules;
+using Domain.DomainRules.UserRules;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Application.Services
+namespace Application.AuthApp.Services
 {
     public class PasswordValidationService : IPasswordValidationService
     {

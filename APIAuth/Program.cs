@@ -1,7 +1,15 @@
+using Application;
+using Application.AuthApp.IServices;
+using Application.AuthApp.Services;
+using Application.UserApp.IRepos;
+using Application.UserApp.IServices;
+using Application.UserApp.Services;
+using Infrastructure;
 using Infrastructure.Persistence;
+using Infrastructure.Repositories.UserRepos;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.IdentityModel.Tokens;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Cryptography;
 using System.Text;
@@ -24,6 +32,46 @@ var fingerprint = Convert.ToHexString(
 
 Console.WriteLine($"JWT key fingerprint: {fingerprint}");
 
+// Controllers & OpenAPI
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddOpenApi();
+
+builder.Services.AddScoped<IUserCrudService, UserCrudService>();
+builder.Services.AddScoped<IUserGetService, UserGetService>();
+builder.Services.AddScoped<IUserManagerService, UserManagerService>();
+builder.Services.AddScoped<IUserCrudRepository, UserCrudRepository>();
+builder.Services.AddScoped<IUserGetRepository, UserGetRepository>();
+builder.Services.AddScoped<IUserValidationRepository, UserValidationRepository>();
+
+builder.Services.AddScoped<IEmailValidationService, EmailValidationService>();
+builder.Services.AddScoped<IPasswordValidationService, PasswordValidationService>();
+builder.Services.AddScoped<IValidationManagerService, ValidationManagerService>();
+builder.Services.AddScoped<IUserSessionService, UserSessionService>();
+
+builder.Services.AddScoped<IJWTService, JWTService>();
+builder.Services.AddScoped<ILogInService, LogInService>();
+builder.Services.AddScoped<IPasswordHasherService, PasswordHasherService>();
+
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowUI", policy =>
+    {
+        policy.WithOrigins("https://localhost:7298", "http://localhost:5299")
+              .AllowAnyHeader()
+              .AllowAnyMethod()
+              .AllowCredentials();
+    });
+});
+
+
+builder.Services.AddRazorComponents()
+    .AddInteractiveServerComponents();
+
+
+// Authentication
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
@@ -42,66 +90,8 @@ builder.Services
             ValidateLifetime = true,
             ClockSkew = TimeSpan.FromMinutes(1)
         };
-
-        options.Events = new JwtBearerEvents
-        {
-            OnAuthenticationFailed = context =>
-            {
-                var token = context.Request.Headers.Authorization
-                    .ToString()
-                    .Replace("Bearer ", "");
-
-                var parts = token.Split('.');
-
-                var signatureInput = Encoding.ASCII.GetBytes(
-                    $"{parts[0]}.{parts[1]}");
-
-                var expectedSignature = HMACSHA512.HashData(
-                    keyBytes,
-                    signatureInput);
-
-                var actualSignature = Convert.FromBase64String(
-                    parts[2]
-                        .Replace('-', '+')
-                        .Replace('_', '/')
-                        .PadRight((parts[2].Length + 3) / 4 * 4, '='));
-
-                var signatureMatches = CryptographicOperations.FixedTimeEquals(
-                    expectedSignature,
-                    actualSignature);
-
-                Console.WriteLine($"Expected signature length: {expectedSignature.Length}");
-                Console.WriteLine($"Actual signature length: {actualSignature.Length}");
-                Console.WriteLine($"SIGNATURE MATCHES: {signatureMatches}");
-                var tokenHandler = new JwtSecurityTokenHandler();
-
-                try
-                {
-                    tokenHandler.ValidateToken(
-                        token,
-                        new TokenValidationParameters
-                        {
-                            ValidateIssuerSigningKey = true,
-                            IssuerSigningKey = new SymmetricSecurityKey(keyBytes),
-                            ValidateIssuer = false,
-                            ValidateAudience = false,
-                            ValidateLifetime = false
-                        },
-                        out var validatedToken);
-
-                    Console.WriteLine("MANUAL SIGNATURE VALIDATION SUCCEEDED");
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine($"MANUAL SIGNATURE VALIDATION FAILED: {ex}");
-                }
-
-                Console.WriteLine(context.Exception);
-                return Task.CompletedTask;
-            }
-        };
-
     });
+
 
 
 // Add services to the container.

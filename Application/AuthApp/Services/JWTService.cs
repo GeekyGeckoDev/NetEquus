@@ -1,5 +1,4 @@
 ﻿using Application.AuthApp.IServices;
-using Application.Services;
 using Application.UserApp.IServices;
 using Domain.Entities;
 using Microsoft.Extensions.Configuration;

@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Domain.DomainRules.EmployeeRules
+namespace Domain.DomainRules.UserRules
 {
     public class PasswordDelegateCheckAll
     {
