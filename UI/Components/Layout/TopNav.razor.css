@@ -1,0 +1,68 @@
+.top-navigation {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+    min-height: 3.5rem;
+    box-sizing: border-box;
+    background-color: #24424D;
+    padding-left: 1rem;
+    color: #93ABB3;
+}
+
+.dropdown-brand {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.8rem, 3vw, 3.2rem);
+    letter-spacing: 0.3em;
+    margin: 0;
+}
+
+.dropdown {
+    position: relative;
+    display: flex;
+    margin: 0;
+}
+
+.dropbtn {
+    background-color: #24424D;
+    color: #8F8164;
+    padding: 0.75rem 1rem;
+    display: block;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 160px;
+    background-color: #1A1A1A;
+    color: #8F8164;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    z-index: 101;
+}
+
+    .dropdown-content a {
+        display: block;
+        color: #8F8164;
+        padding: 12px 16px;
+        text-decoration: none;
+    }
+
+        .dropdown-content a:hover {
+            background-color: #212121;
+        }
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.dropdown:hover .dropbtn {
+    background-color: #1A1A1A;
+}

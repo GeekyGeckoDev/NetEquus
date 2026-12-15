@@ -1,5 +1,5 @@
 html, body {
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: 'Helvetica Neue', Georgia, Arial, sans-serif, Helvetica, Cambria, Cochin, Times, Times New Roman, serif;
 }
 
 a, .btn-link {
@@ -13,11 +13,12 @@ a, .btn-link {
 }
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
 .content {
-    padding-top: 1.1rem;
+    overflow-x: scroll; /* Horizontal scroll */
+    overflow-y: scroll; /* Vertical scroll */
 }
 
 h1:focus {
@@ -57,4 +58,36 @@ h1:focus {
 
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
     text-align: start;
+}
+
+.pedigree-node {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.parents {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.horse-box {
+    border: 1px solid #999;
+    padding: 1rem;
+    min-width: 180px;
+    background: white;
+}
+
+.login-brand {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.58em;
+    margin: 0;
+    text-align: center;
+}
+
+.table {
+    overflow-x: scroll; /* Horizontal scroll */
+    overflow-y: scroll; /* Vertical scroll */
 }
