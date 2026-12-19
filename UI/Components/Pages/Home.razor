@@ -1,7 +1,6 @@
 ﻿@page "/"
 @using Microsoft.AspNetCore.Components.Authorization
 @using Shared.Dtos.AuthDtos
-@using Shared.Dtos.UserDtos
 @using UI.Authentication
 @using UI.Clients
 
@@ -71,12 +70,69 @@
         </div>
     </div>
 
-    <div class="FrontPages front-page-studbook">
-        <div class="front-page-content">
-            <HorseCarousel />
 
+
+<div class="FrontPages front-page-studbook">
+    <div class="front-page-content">
+        <div class="studbook-carousel" >
+            <div class="studbook-card">
+
+                @* Venstre bogside *@
+                <div class="studbook-page studbook-page-left">
+                    <h3>Summary</h3>
+                        <p> Focus: breeding/genetics, racing, showing, riding, or sim/stable life</p>
+
+                        <p>  Genetics depth: real coat genetics (alleles), hidden stats, or simple rarity</p>
+
+                        <p>Pace: how long a session is, and whether you're punished for missing days (streaks, upkeep that drains while you're away)</p>
+
+                        <p> Multiplayer: solo, trading/market, or live competition with other players</p>
+
+                        <p> Monetization: fully free, cosmetics only, or pay-to-progress</p>
+
+                        <p>  Platform: browser only, mobile browser, app</p>
+
+                        <p> Visuals: 2D art, photos, 3D</p>
+
+                        <p>Active community: forum/Discord, active player count, last update date</p>
+                </div>
+
+                @* Højre bogside *@
+                <div class="studbook-page studbook-page-right">
+                    <div class="studbook-details">
+                        <div class="studbook-heading">
+                            <h2 class="studbook-horse-name login-brand">
+                                HorseName
+                            </h2>
+
+                            <div class="studbook-pedigree-line">
+                                <span>By  ?? "Unknown")</span>
+                                <span>
+                                    Out of  "Unknown")
+                                    By   "Unknown")
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="studbook-divider"></div>
+
+                        <dl class="studbook-facts">
+                            <div>
+                                <dt>Breed</dt>
+                            </div>
+                        </dl>
+
+                        <div class="studbook-page-number">
+                            <span>—</span>
+                            <span>—</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
+</div>
+
 
     <div class="FrontPages front-page-news ">
         <div class="front-page-content-news">

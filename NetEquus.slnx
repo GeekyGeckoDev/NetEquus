@@ -1,9 +1,13 @@
 <Solution>
   <Project Path="APIAuth/APIAuth.csproj" />
+  <Project Path="APIGenetics/APIGenetics.csproj" Id="28f18303-2046-4766-9759-525e1a2ca267" />
+  <Project Path="APIHorse/APIHorse.csproj" Id="d4a3de91-9093-460e-ba37-539930a51b53" />
+  <Project Path="APIHorseModel/APIHorseModel.csproj" Id="83003d2f-d3c8-45b6-9656-1fe7acebca0b" />
   <Project Path="APIUser/APIUser.csproj" Id="22aef379-f98c-4a1e-a0e0-376490639abd" />
   <Project Path="Application/Application.csproj" />
   <Project Path="Domain/Domain.csproj" />
   <Project Path="Infrastructure/Infrastructure.csproj" />
   <Project Path="Shared/Shared.csproj" />
+  <Project Path="Storage/Storage.csproj" Id="a98b95c8-b62b-4e45-acf1-fadde46b96ee" />
   <Project Path="UI/UI.csproj" />
 </Solution>

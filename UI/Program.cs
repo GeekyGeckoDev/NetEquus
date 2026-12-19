@@ -29,6 +29,8 @@ builder.Services.AddTransient<AuthHeaderHandler>();
 
 var authBase = builder.Configuration["Auth:AuthUrl"];
 var userBase = builder.Configuration["User:UserUrl"];
+var geneticsBase = builder.Configuration["Genetics:GeneDefinitionUrl"];
+var horseBase = builder.Configuration["Horse:HorseUrl"];
 
 builder.Services.AddHttpClient<AuthClient>(c =>
 {
@@ -42,6 +44,17 @@ builder.Services.AddHttpClient<UserClient>(c =>
 })
     .AddHttpMessageHandler<AuthHeaderHandler>();
 
+builder.Services.AddHttpClient<GeneDefinitionClient>(c =>
+{
+    c.BaseAddress = new Uri(geneticsBase!);
+})
+    .AddHttpMessageHandler<AuthHeaderHandler>();
+
+builder.Services.AddHttpClient<HorseClient>(c =>
+{
+    c.BaseAddress = new Uri(horseBase!);
+})
+    .AddHttpMessageHandler<AuthHeaderHandler>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

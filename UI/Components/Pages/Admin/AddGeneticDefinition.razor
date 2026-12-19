@@ -1,0 +1,239 @@
+﻿@page "/genedefinition/add"
+@using Domain.Enums
+@using Shared.Dtos.GeneticDtos
+@using UI.Clients
+@inject GeneDefinitionClient GeneDefinitionClient
+@rendermode InteractiveServer
+
+<h3>CreateGeneDefinition</h3>
+
+
+<table class="table table-bordered table-striped align-middle">
+    <thead>
+        <tr>
+            <th style="width:50%">Field</th>
+            <th style="width:50%">Input</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr>
+            <td>
+                <p>Gene Name</p>
+            </td>
+            <td>
+                <input class="form-control"
+                type="text"
+                step="0.1"
+                @bind="gene.Name" />
+            </td>
+
+        </tr>
+
+        <tr>
+            <td>
+                <p>Full Name</p>
+            </td>
+            <td>
+                <input class="form-control"
+                type="text"
+                step="0.1"
+                @bind="gene.FullName" />
+            </td>
+
+        </tr>
+        <tr>
+            <td>
+                <p>Locus</p>
+            </td>
+            <td>
+                <input class="form-control"
+                type="text"
+                step="0.1"
+                @bind="gene.Locus" />
+            </td>
+
+        </tr>
+        <tr>
+            <td>
+                <p>Alleles</p>
+            </td>
+            <td>
+                <button class="btn btn-outline-primary mb-3"
+                        @onclick="AddAllele">
+                    + Add Allele
+                </button>
+
+                @foreach (var (allele, index) in pendingAlleles.Select((a, i) => (a, i)))
+                {
+                    <div class="input-group mb-2">
+                        <input class="form-control"
+                               @bind="pendingAlleles[index]" />
+
+                        <button class="btn btn-success"
+                                @onclick="() => SaveAllele(index)">
+                            Save
+                        </button>
+
+                        <button class="btn btn-outline-danger"
+                                @onclick="() => pendingAlleles.RemoveAt(index)">
+                            Remove
+                        </button>
+                    </div>
+                }
+
+                @foreach (var allele in gene.Alleles)
+                {
+                    <div class="input-group mb-2">
+                        <input class="form-control"
+                               value="@allele"
+                               disabled />
+
+                        <button class="btn btn-outline-danger"
+                                @onclick="() => RemoveAllele(gene.Alleles.IndexOf(allele))">
+                            Remove
+                        </button>
+                    </div>
+                }
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <p>Dominance</p>
+            </td>
+            <td>
+                @foreach (var allele in gene.Alleles)
+                {
+                    <div class="mb-2">
+                        <label class="form-label">@allele</label>
+
+                        <InputNumber TValue="int"
+                                     class="form-control"
+                                     @bind-Value="gene.DominanceOrder[allele]" />
+                    </div>
+                }
+            </td>
+        </tr>
+        <tr>
+
+            <td>
+                <p>Inheritance</p>
+            </td>
+            <td>
+                <InputSelect class="form-select"
+                @bind-Value="gene.InheritancePattern">
+                    @foreach (var pattern in Enum.GetValues<InheritancePattern>())
+                    {
+                        <option value="@pattern">@pattern</option>
+                    }
+                </InputSelect>
+
+            </td>
+
+
+        </tr>
+        <tr>
+            <td>
+                <p>Description</p>
+            </td>
+            <td>
+                <input class="form-control"
+                type="text"
+                step="0.1"
+                @bind="gene.Description" />
+            </td>
+
+        </tr>
+        <tr>
+            <td>
+                <p>Effects</p>
+            </td>
+            <td>
+                <input class="form-control"
+                type="text"
+                step="0.1"
+                @bind="gene.Effects" />
+            </td>
+        </tr>
+
+
+
+    </tbody>
+</table>
+
+<button class="btn btn-primary"
+@onclick="Save">
+    Save
+</button>
+
+
+
+
+
+
+@code {
+
+    private GeneDefinitionCreateDto? gene = new();
+
+    private List<string> pendingAlleles = [];
+
+
+    private void AddAllele()
+    {
+        pendingAlleles.Add(string.Empty);
+    }
+
+    private void SaveAllele(int index)
+    {
+        string allele = pendingAlleles[index].Trim();
+
+        if (string.IsNullOrWhiteSpace(allele))
+            return;
+
+        if (gene.Alleles.Contains(allele))
+            return;
+
+        gene.Alleles.Add(allele);
+        gene.DominanceOrder.Add(allele, 0);
+
+        pendingAlleles.RemoveAt(index);
+    }
+
+    private void UpdateAllele(int index, string? newName)
+    {
+        newName ??= string.Empty;
+
+        string oldName = gene.Alleles[index];
+
+        if (gene.Alleles.Where((a, i) => i != index).Contains(newName))
+            return;
+
+        int dominance = gene.DominanceOrder[oldName];
+
+        gene.Alleles[index] = newName;
+
+        gene.DominanceOrder.Remove(oldName);
+        gene.DominanceOrder[newName] = dominance;
+    }
+
+    private void RemoveAllele(int index)
+    {
+        string allele = gene.Alleles[index];
+
+        gene.Alleles.RemoveAt(index);
+        gene.DominanceOrder.Remove(allele);
+    }
+
+    private async Task Save()
+    {
+        bool success = await GeneDefinitionClient.CreateGeneDefinitionAsync(gene);
+
+        if (success)
+        {
+            gene = new GeneDefinitionCreateDto();
+            pendingAlleles.Clear();
+        }
+    }
+
+
+}
