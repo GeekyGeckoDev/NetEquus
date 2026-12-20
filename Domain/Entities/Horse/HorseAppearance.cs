@@ -15,6 +15,8 @@ namespace Domain.Entities.Horse
         // Generated base appearance
         public string BaseCoat { get; set; }
 
+        public string Lineart { get; set; }
+
         public List<AppearanceLayer> Layers { get; set; } = [];
 
         public HairLayer HairLayer { get; set; }

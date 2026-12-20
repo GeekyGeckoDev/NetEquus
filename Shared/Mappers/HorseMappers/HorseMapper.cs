@@ -39,5 +39,20 @@ namespace Shared.Mappers.HorseMappers
 
         }
 
+        public static HorseInfoDto horseInfoDto(Horse horse)
+        {
+            return new HorseInfoDto
+            {
+                HorseId = horse.HorseId,
+                HorseName = horse.Name,
+                HorseBreed = BreedMapper.ToInfoDto(horse.Breed),
+                Image  = AppereanceMapper.ToDto(horse.HorseAppearance),
+                HorseSex = horse.Sex,
+                Height = horse.Height,
+                Birthday = horse.BirthDate,
+                Age = CalculateHorseAge.CalculateHorseAgeMapper(horse)
+            };
+        }
+
     }
 }

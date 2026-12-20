@@ -1,0 +1,19 @@
+﻿@using static Shared.Dtos.HorseDtos.HorseDto
+
+
+<h3>HorseLayers</h3>
+<div class="horse-page-sidebar">
+    <div class="horse-fullbody-card">
+        <img src="@Horse.Image.Lineart"
+             class="horse-fullbody-image" />
+
+        <img src="@Horse.Image.BaseColor"
+             class="horse-fullbody-image" />
+    </div>
+</div>
+
+@code {
+
+    private HorseInfoDto? Horse = new();
+
+}

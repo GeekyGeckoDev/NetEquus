@@ -111,6 +111,8 @@ builder.Services.AddScoped<IBaseCoatService, BaseCoatService>();
 builder.Services.AddScoped<IBaseColorService, BaseColorService>();
 builder.Services.AddScoped<IHorseModelRepository, HorseModelRepository>();
 builder.Services.AddScoped<IHorseModelService, HorseModelService>();
+builder.Services.AddScoped<IHorseGetRepository, HorseGetRepository>();
+builder.Services.AddScoped<IHorseGetService, HorseGetService>();
 
 
 

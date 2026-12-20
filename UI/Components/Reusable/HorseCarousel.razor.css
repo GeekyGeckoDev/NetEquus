@@ -309,12 +309,26 @@
     letter-spacing: 0.1em;
 }
 
-@keyframes studbook-page-flip {
-    from {
-        transform: rotateY(0deg);
-    }
+/* CSS for HorseLayers component */
+.horse-page-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
 
-    to {
-        transform: rotateY(-180deg);
-    }
+.horse-fullbody-card {
+    display: grid;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.horse-fullbody-image {
+    grid-area: 1 / 1;
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
 }

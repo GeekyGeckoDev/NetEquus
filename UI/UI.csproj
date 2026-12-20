@@ -15,4 +15,13 @@
     <Folder Include="Components\Pages\User\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Include="wwwroot\images\Storage\HorseCoats\TrakehnerMareBay.png" />
+    <None Include="wwwroot\images\Storage\HorseCoats\TrakehnerMareBlack.png" />
+    <None Include="wwwroot\images\Storage\HorseCoats\TrakehnerMareChestnut.png" />
+    <None Include="wwwroot\images\Storage\HorseHair\TrakehnerMareManeBlack.png" />
+    <None Include="wwwroot\images\Storage\HorseHair\TrakehnerMareManeChesnut.png" />
+    <None Include="wwwroot\images\Storage\Lineart\TrakehnerMareLineart.png" />
+  </ItemGroup>
+
 </Project>

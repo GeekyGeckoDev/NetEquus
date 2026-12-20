@@ -51,7 +51,8 @@ namespace Application.HorseApp.HorseServices
                 HorseModelId = model.ModelId,
                 BaseCoat = baseColor.Color,
                 Layers = Layers,
-                HairLayer = hair
+                HairLayer = hair,
+                Lineart = model.Lineart
 
                 
 

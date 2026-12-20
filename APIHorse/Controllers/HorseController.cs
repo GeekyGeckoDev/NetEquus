@@ -9,10 +9,12 @@ namespace APIHorse.Controllers
     public class HorseController : ControllerBase
     {
         private readonly IHorseManager _manager;
+        private readonly IHorseGetService _getService;
 
-        public HorseController(IHorseManager manager)
+        public HorseController(IHorseManager manager, IHorseGetService getService )
         {
             _manager = manager;
+            _getService = getService;
         }
 
         [Authorize]
@@ -23,6 +25,14 @@ namespace APIHorse.Controllers
 
             return Ok();
 
+        }
+
+        [HttpGet("get-random-horses")]
+        public async Task<IActionResult> GetRandomHorsesAsync()
+        {
+            var horses = await _getService.GetRandomHorsesAsync();
+
+            return Ok(horses);
         }
 
     }

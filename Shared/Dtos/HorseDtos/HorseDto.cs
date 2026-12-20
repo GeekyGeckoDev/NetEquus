@@ -40,7 +40,7 @@ namespace Shared.Dtos.HorseDtos
 
             public decimal EquinsValue { get; set; }
 
-            public string? Image { get; set; }
+            public AppearanceDto Image { get; set; }
 
             public string? Headshot { get; set; }
 

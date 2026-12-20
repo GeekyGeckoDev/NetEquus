@@ -3,6 +3,7 @@
 @using Shared.Dtos.AuthDtos
 @using UI.Authentication
 @using UI.Clients
+@using UI.Components.Reusable
 
 @inject AuthClient AuthClient
 @inject AuthManager AuthManager
@@ -104,14 +105,6 @@
                             <h2 class="studbook-horse-name login-brand">
                                 HorseName
                             </h2>
-
-                            <div class="studbook-pedigree-line">
-                                <span>By  ?? "Unknown")</span>
-                                <span>
-                                    Out of  "Unknown")
-                                    By   "Unknown")
-                                </span>
-                            </div>
                         </div>
 
                         <div class="studbook-divider"></div>
@@ -121,6 +114,8 @@
                                 <dt>Breed</dt>
                             </div>
                         </dl>
+
+                        <HorseCarousel/>
 
                         <div class="studbook-page-number">
                             <span>—</span>
