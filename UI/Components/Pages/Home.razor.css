@@ -55,9 +55,9 @@
 
 /* Bottom left: Studbook carousel */
 
-.front-page-studbook {
-    background-color: #
-        436970;
+.front-page-info {
+    width: 100%;
+    height: 100%;
 }
 
 
@@ -80,6 +80,18 @@
     align-content: center;
 }
 
+.info-content-grid {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    gap: 1rem;
+    padding: 1rem;
+    justify-content: center;
+    align-content: center;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+}
+
 .front-page-login .front-page-content {
     display: flex;
     justify-content: center;
@@ -94,6 +106,19 @@
     align-items: center;
     gap: 1rem;
     width: 100%;
+}
+
+.info-content {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    background-color: #B5B9BB;
+    border-radius: 7px;
+    height: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: clamp(1rem, 2vw, 2rem);
 }
 
 .login-frame-wrapper {
@@ -389,243 +414,3 @@
             padding-top: 0.75rem;
         }
     }
-.studbook-card {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: 100%;
-    border-radius: 7px;
-    min-width: 0;
-    min-height: 0;
-    overflow: hidden;
-    color: var(--studbook-text, #F0F0F0);
-}
-
-.studbook-page {
-    position: relative;
-    border-radius: 7px;
-    min-width: 0;
-    min-height: 0;
-    height: 100%;
-    box-sizing: border-box;
-    overflow: hidden;
-    padding: clamp(1rem, 2vw, 2rem);
-}
-
-.studbook-page-left {
-    border-right: 1px solid rgba(120, 100, 75, 0.35);
-    color: #8F8164;
-    margin-right: 0.5rem;
-}
-
-.studbook-page-right {
-    background: linear-gradient( to right, rgba(90, 70, 45, 0.07), transparent 12% ), #1A1A1A;
-    color: #8F8164;
-    margin-left: 0.5rem;
-}
-
-.studbook-portrait {
-    width: 100%;
-    height: 100%;
-    min-width: 0;
-    min-height: 0;
-    overflow: hidden;
-}
-
-.studbook-horse-image {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-}
-
-.studbook-page .studbook-details {
-    height: 100%;
-    box-sizing: border-box;
-    padding: clamp(1rem, 2vw, 2rem);
-    padding-bottom: 3rem;
-}
-
-.studbook-page .studbook-page-number {
-    position: absolute;
-    bottom: 1rem;
-    left: 0;
-    right: 0;
-    margin: 0;
-    padding: 0;
-    text-align: center;
-}
-
-/* Højre side skal føles som en bogside */
-.studbook-details {
-    position: relative;
-    min-width: 0;
-    min-height: 0;
-    padding: clamp(2rem, 3vw, 3.5rem);
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    overflow-wrap: anywhere;
-    background: linear-gradient( to right, rgba(90, 70, 45, 0.07), transparent 12% ), #1A1A1A;
-}
-
-.studbook-heading {
-    text-align: center;
-    margin-bottom: 1.5rem;
-}
-
-.studbook-horse-name {
-    margin: 0 0 0.8rem;
-    width: 100%;
-    text-align: center;
-    font-size: clamp(1.6rem, 2.4vw, 2.8rem);
-    line-height: 1.15;
-}
-
-.studbook-pedigree-line {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-    font-family: Georgia, serif;
-    font-size: clamp(0.85rem, 1vw, 1rem);
-    font-style: italic;
-    color: #8F8164;
-}
-
-.studbook-divider {
-    width: 3rem;
-    height: 1px;
-    background: #a38b6b;
-    margin: 0 auto 1.8rem;
-}
-
-.studbook-facts {
-    display: flex;
-    flex-direction: column;
-    gap: 1.3rem;
-    margin: 0;
-}
-
-    .studbook-facts dt {
-        color: #8b7055;
-        text-transform: uppercase;
-        font-size: 0.9rem;
-        letter-spacing: 0.12em;
-        margin-bottom: 0.3rem;
-    }
-
-    .studbook-facts dd {
-        margin: 0;
-        font-family: Georgia, serif;
-        font-size: clamp(0.95rem, 1.2vw, 1.25rem);
-    }
-
-.studbook-page-number {
-    margin-top: auto;
-    padding-top: 1.5rem;
-    color: #8a7458;
-    font-size: 1rem;
-    letter-spacing: 0.15em;
-}
-
-    .studbook-page-number span {
-        padding: 0 0.4rem;
-    }
-
-/* Bogens pile placeres på opslagets yderkanter */
-.studbook-arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 2;
-    width: 2.7rem;
-    height: 3.8rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid rgba(120, 100, 75, 0.35);
-    background: rgba(245, 240, 231, 0.92);
-    color: #79664f;
-    cursor: pointer;
-    font-family: Georgia, serif;
-    font-size: 2.3rem;
-    line-height: 1;
-    transition: background 160ms ease, color 160ms ease;
-}
-
-    .studbook-arrow:hover {
-        background: #e8dfd0;
-        color: #302a24;
-    }
-
-.studbook-arrow-previous {
-    left: 0;
-    border-left: 0;
-}
-
-.studbook-arrow-next {
-    right: 0;
-    border-right: 0;
-}
-
-@media (max-width: 650px) {
-
-    .studbook-details {
-        padding: 1.5rem;
-    }
-
-    .studbook-heading {
-        margin-bottom: 1rem;
-    }
-
-    .studbook-facts {
-        gap: 0.7rem;
-    }
-
-    .studbook-arrow {
-        width: 2rem;
-        height: 3rem;
-    }
-}
-
-.front-page-studbook {
-    min-width: 0;
-    min-height: 0;
-    height: 100%;
-}
-
-    .front-page-studbook .front-page-content {
-        width: 100%;
-        height: 100%;
-        min-width: 0;
-        min-height: 0;
-        display: flex;
-        flex-direction: column;
-    }
-
-        .front-page-studbook .front-page-content h2 {
-            flex-shrink: 0;
-        }
-
-.studbook-carousel {
-    flex: 1 1 0;
-    height: 95%;
-    min-width: 0;
-    min-height: 0;
-    margin: 1rem 0.5rem 1rem 1rem;
-    margin-bottom: 1rem;
-    display: flex;
-}
-
-.studbook-card {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    min-width: 0;
-    min-height: 0;
-    overflow: hidden;
-    perspective: 1800px;
-    isolation: isolate;
-}
-

@@ -79,7 +79,7 @@ namespace Infrastructure
 
             _aborted = true;
 
-            // Unwind to the outermost scope before touching the database: an inner rollback must undo the
+            // Uewind to the outermost scope before touching the database: an inner rollback must undo the
             // whole unit, but the outer scope is still on the stack and will call Commit or Rollback itself.
             if (--_depth > 0) return;
 

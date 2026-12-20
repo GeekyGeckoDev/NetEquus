@@ -1,5 +1,4 @@
-﻿```razor
-@using UI.Clients
+﻿@using UI.Clients
 @using static Shared.Dtos.HorseDtos.HorseDto
 @inject HorseClient HorseClient
 
@@ -26,7 +25,6 @@
                 <div class="studbook-portrait">
                     @if (horse.Image != null)
                     {
-                        <div class="horse-page-sidebar">
                             <div class="horse-fullbody-card">
 
                                 <img src="@($"/images/{horse.Image.BaseColor}")"
@@ -42,8 +40,6 @@
                                      class="horse-fullbody-image"
                                      alt="Horse lineart" />
 
-                               
-                            </div>
                         </div>
                     }
                     else
