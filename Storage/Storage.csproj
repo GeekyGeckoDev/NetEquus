@@ -1,9 +1,27 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk.Razor">
 
-  <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-  </PropertyGroup>
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+
+		<StaticWebAssetBasePath>images</StaticWebAssetBasePath>
+	</PropertyGroup>
+
+
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="wwwroot\Storage\HorseCoats\TrakehnerMareBay.png" />
+    <None Include="wwwroot\Storage\HorseCoats\TrakehnerMareBlack.png" />
+    <None Include="wwwroot\Storage\HorseCoats\TrakehnerMareChestnut.png" />
+    <None Include="wwwroot\Storage\Lineart\TrakehnerMareLineart.png" />
+  </ItemGroup>
 
 </Project>

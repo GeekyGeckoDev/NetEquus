@@ -15,7 +15,12 @@ namespace Shared.Mappers.HorseMappers
             return new AppearanceDto
             {
                 BaseColor = baseColor.AssetKey,
-                Lineart = appearance.Lineart
+                Lineart = appearance.Lineart,
+                Mane = appearance.HairLayer.AssetKeyMane,
+                Tail = appearance.HairLayer.AssetKeyTail
+
+
+
 
 
             };

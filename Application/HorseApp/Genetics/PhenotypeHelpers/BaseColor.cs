@@ -26,23 +26,35 @@ namespace Application.HorseApp.Genetics.PhenotypeHelpers
             {
                 pheno.BaseColor = "Chestnut";
                 pheno.PhenoType = "Chestnut";
-            }
-
-            var hasAAllele = await _countAlleles.CountAllelesAsync(agouti, "A");
-
-            if (hasAAllele.instances != 0 )
-            {
-                pheno.BaseColor = "Bay";
-                pheno.PhenoType = "Bay";
-
+                pheno.ManeColor = "Chestnut";
+                pheno.TailColor = "Chestnut";
             }
 
             else
             {
+                var (allele, instances) = await _countAlleles.CountAllelesAsync(agouti, "A");
 
-                pheno.BaseColor = "Black";
-                pheno.PhenoType = "Black";
+                if (instances != 0)
+                {
+                    pheno.BaseColor = "Bay";
+                    pheno.PhenoType = "Bay";
+                    pheno.ManeColor = "Black";
+                    pheno.TailColor = "Black";
+
+                }
+
+                else
+                {
+
+                    pheno.BaseColor = "Black";
+                    pheno.PhenoType = "Black";
+                    pheno.ManeColor = "Black";
+                    pheno.TailColor = "Black";
+                }
+
             }
+
+           
 
             return pheno;
         }

@@ -1,10 +1,11 @@
 ﻿using Domain.Entities.Horse;
 using Domain.Entities.HorseModels;
+using Shared.Dtos.HorseDtos;
 
 namespace Application.HorseApp.ImageGeneration
 {
     public interface IBaseColorService
     {
-        Task<CoatColor> GetImageByBaseColor(Guid modelId, GeneCollection genes);
+        Task<ImageLayersDto> GetImageByBaseColor(Guid modelId, GeneCollection genes);
     }
 }

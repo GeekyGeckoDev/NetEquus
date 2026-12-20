@@ -71,6 +71,7 @@ app.UseAuthorization();
 
 app.UseAntiforgery();
 
+
 app.MapStaticAssets();
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();

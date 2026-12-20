@@ -8,6 +8,6 @@
   <Project Path="Domain/Domain.csproj" />
   <Project Path="Infrastructure/Infrastructure.csproj" />
   <Project Path="Shared/Shared.csproj" />
-  <Project Path="Storage/Storage.csproj" Id="a98b95c8-b62b-4e45-acf1-fadde46b96ee" />
+  <Project Path="Storage/Storage.csproj" Id="0ed96953-b1c2-4875-88c3-c8c2375e6322" />
   <Project Path="UI/UI.csproj" />
 </Solution>

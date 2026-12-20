@@ -13,5 +13,9 @@ namespace Shared.Dtos.HorseDtos
         public int PearlCount { get; set; }
 
         public int CreamCount { get; set; }
+
+        public string TailColor { get; set; }
+
+        public string ManeColor { get; set; }
     }
 }

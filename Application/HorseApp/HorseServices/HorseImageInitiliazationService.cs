@@ -14,23 +14,27 @@ namespace Application.HorseApp.HorseServices
 
         private readonly IHorseModelService _modelService;
 
-        public HorseImageInitiliazationService(IBaseColorService baseColor, IHorseModelService modelService)
+        private readonly IHairColorService _hairColorService;
+
+        public HorseImageInitiliazationService(IBaseColorService baseColor, IHorseModelService modelService, IHairColorService hairColorService )
         {
             _baseColor = baseColor;
             _modelService = modelService;
+            _hairColorService = hairColorService;
         }
 
         public async void InitializeHorseAppearanceAsync (Horse horse)
         {
             var model = await _modelService.GetRandomByBreedAndSex(horse.BreedId, horse.Sex);
 
-            var baseColor = await _baseColor.GetImageByBaseColor(model.ModelId, horse.GeneCollection);
+            var phenoType = await _baseColor.GetImageByBaseColor(model.ModelId, horse.GeneCollection);
+
 
             List<AppearanceLayer> Layers = new List<AppearanceLayer>();
 
             var baseLayer = new AppearanceLayer
             {
-                AssetKey = baseColor.Image,
+                AssetKey = phenoType.Coat,
                 Opacity = 100,
                 Category = "Base"
 
@@ -41,15 +45,15 @@ namespace Application.HorseApp.HorseServices
 
             var hair = new HairLayer
             {
-                AssetKeyMane = "test",
-                AssetKeyTail = "test"
+                AssetKeyMane = phenoType.Mane,
+                AssetKeyTail = phenoType.Tail
             };
 
             var horseAppereance = new HorseAppearance
             {
                 AppearanceId = new Guid(),
                 HorseModelId = model.ModelId,
-                BaseCoat = baseColor.Color,
+                BaseCoat = phenoType.BaseCoat,
                 Layers = Layers,
                 HairLayer = hair,
                 Lineart = model.Lineart

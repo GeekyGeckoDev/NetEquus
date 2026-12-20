@@ -13,6 +13,8 @@ namespace Domain.Entities.HorseModels
 
         public Guid ModelId { get; set; }
 
+        public string Image { get; set; }
+
         public string Color { get; set; }
 
         public string Category { get; set; }

@@ -15,23 +15,45 @@ namespace Application.HorseApp.ImageGeneration
 
         private readonly IBaseCoatService _coatService;
 
-        public BaseColorService(BaseColor baseColor, IBaseCoatService coatService)
+        private readonly IHairColorService _hairService;
+
+        public BaseColorService(BaseColor baseColor, IBaseCoatService coatService, IHairColorService hairService)
         {
             _baseColor = baseColor;
             _coatService = coatService;
+            _hairService = hairService;
         }
 
-        public async Task<CoatColor> GetImageByBaseColor (Guid modelId, GeneCollection genes)
+        public async Task<ImageLayersDto> GetImageByBaseColor (Guid modelId, GeneCollection genes)
+        {
+
+            var pheno = await PhenoTypeAsync(genes);
+
+            var baseColor = await _coatService.GetByPhenoType(modelId, pheno.PhenoType);
+            var mane = await _hairService.GetManeByPhenoType(modelId, pheno.ManeColor);
+            var tail = await _hairService.GetTailByPhenoType(modelId, pheno.TailColor);
+
+            return new ImageLayersDto
+            {
+                BaseCoat = baseColor.Color,
+                Coat = baseColor.Image,
+                Mane = mane.Image,
+                Tail = tail.Image
+
+            };
+            
+
+        }
+
+        public async Task<PhenoTypeDto> PhenoTypeAsync(GeneCollection genes)
         {
 
             var pheno = new PhenoTypeDto();
 
-            pheno = await _baseColor.DetermineBaseColor(genes, pheno);
-
-            return await _coatService.GetByPhenoType(modelId, pheno.PhenoType);
-            
+            return await _baseColor.DetermineBaseColor(genes, pheno);
 
         }
+
 
 
     }
